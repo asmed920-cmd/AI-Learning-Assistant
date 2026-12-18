@@ -8,35 +8,148 @@
 
     <title>AI Learning Assistant</title>
 
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
 <body>
 
-    <div class="container">
+    <div class="app-layout">
 
-<h1 id="main-title">AI Learning Assistant</h1>        <p>Organize your learning notes in one place.</p>
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">A</div>
+                <span>AI Learning</span>
+            </div>
 
-        <form>
+            <p class="sidebar-label">WORKSPACE</p>
 
-            <label for="title">Note Title</label>
-            <input type="text" id="title" placeholder="Enter note title" required>
+            <nav class="navigation">
+                <a href="#" class="nav-item active">
+                    <span>▦</span>
+                    My Notes
+                </a>
+            </nav>
 
-            <label for="content">Note Content</label>
-            <textarea id="content" placeholder="Enter note content" required></textarea>
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="profile-avatar">M</div>
+                    <div>
+                        <strong>My Workspace</strong>
+                        <small>Personal learning</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
 
-            <label for="category">Category</label>
-            <input type="text" id="category" placeholder="Enter category" required>
 
-            <button type="submit">Add Note</button>
+        <!-- Main content -->
+        <main class="main-content">
 
-        </form>
-<input
-            type="text"
-            id="search"
-            placeholder="Search notes..."
-        >
-<div id="notes-list"></div>
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">Workspace / My Notes</p>
+                    <h1>My Learning Notes</h1>
+                    <p class="page-description">
+                        Organize your knowledge. Track your learning.
+                    </p>
+                </div>
+
+                <div class="topbar-badge">
+                    <span class="status-dot"></span>
+                    Personal workspace
+                </div>
+            </header>
+
+
+            <!-- Create note section -->
+            <section class="content-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Create a new note</h2>
+                        <p>Capture something new you've learned.</p>
+                    </div>
+                </div>
+
+                <div class="form-card">
+
+                    <form>
+
+                        <div class="form-group">
+                            <label for="title">Note title</label>
+                            <input
+                                type="text"
+                                id="title"
+                                placeholder="e.g. Python Functions"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="content">Note content</label>
+                            <textarea
+                                id="content"
+                                placeholder="Write down what you've learned..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <input
+                                type="text"
+                                id="category"
+                                placeholder="e.g. Programming"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="primary-button">
+                                + Add Note
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- Notes section -->
+            <section class="content-section notes-section">
+
+                <div class="section-heading notes-heading">
+                    <div>
+                        <h2>Your notes</h2>
+                        <p>Everything you've saved in one place.</p>
+                    </div>
+                </div>
+
+                <div class="search-wrapper">
+                    <span class="search-icon">⌕</span>
+                    <input
+                        type="text"
+                        id="search"
+                        placeholder="Search your notes..."
+                    >
+                </div>
+
+                <div id="notes-list"></div>
+
+            </section>
+
+            <footer>
+                AI Learning Assistant <span>·</span> Built for continuous learning
+            </footer>
+
+        </main>
 
     </div>
 
-<script src="{{ url_for('static', filename='script.js') }}"></script></body>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
 </html>

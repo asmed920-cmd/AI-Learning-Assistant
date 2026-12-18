@@ -108,6 +108,19 @@ def update_note(note_id, title, content, category):
     finally:
         connection.close()
 
+def get_note_by_id(note_id):
+    connection = get_connection()
+
+    try:
+        note = connection.execute(
+            "SELECT * FROM notes WHERE id = ?",
+            (note_id,)
+        ).fetchone()
+
+        return dict(note) if note else None
+
+    finally:
+        connection.close()
 
 if __name__ == "__main__":
     create_table()

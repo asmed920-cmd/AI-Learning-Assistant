@@ -7,11 +7,13 @@ from backend.services.ai_service import summarize_text
 
 from backend.database import (
     create_table,
+    create_feedback_table,
     insert_note,
     get_all_notes,
     get_note_by_id,
     delete_note,
-    update_note
+    update_note,
+    insert_feedback
 )
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -23,7 +25,7 @@ app = Flask(
 )
 
 create_table()
-
+create_feedback_table()
 
 # HOME PAGE
 @app.route("/")
@@ -101,12 +103,37 @@ def summarize_note(note_id):
     if note is None:
         return jsonify({"error": "Note not found"}), 404
 
-    summary = summarize_text(note["content"])
+    content = note["content"].strip()
+
+    if not content:
+        return jsonify({"error": "Note content is empty"}), 400
+
+    summary = summarize_text(content)
 
     return jsonify({
         "note_id": note_id,
         "summary": summary
     })
+
+@app.route("/api/notes/<int:note_id>/feedback", methods=["POST"])
+def save_feedback(note_id):
+    note = get_note_by_id(note_id)
+
+    if note is None:
+        return jsonify({"error": "Note not found"}), 404
+
+    data = request.get_json()
+
+    if not data or data.get("feedback") not in ["positive", "negative"]:
+        return jsonify({"error": "Invalid feedback"}), 400
+
+    insert_feedback(note_id, data["feedback"])
+
+    return jsonify({
+        "message": "Feedback saved successfully",
+        "note_id": note_id,
+        "feedback": data["feedback"]
+    }), 201
 
 if __name__ == "__main__":
     app.run(debug=True)

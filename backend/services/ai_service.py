@@ -18,9 +18,14 @@ client = genai.Client(api_key=api_key)
 
 
 def summarize_text(text):
-    response = client.models.generate_content(
-        model="gemini-3.5-flash",
-        contents=f"Summarize this learning note clearly and briefly:\n\n{text}"
-    )
+    try:
+        response = client.models.generate_content(
+            model="gemini-3.5-flash-lite",
+            contents=f"Summarize this learning note clearly and briefly:\n\n{text}"
+        )
 
-    return response.text
+        return response.text
+
+    except Exception as error:
+        print(f"Gemini API Error: {error}")
+        raise
